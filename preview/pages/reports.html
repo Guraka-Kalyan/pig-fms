@@ -1,0 +1,150 @@
+---
+title: Reports
+page-header: Reports
+page-menu: reports
+page-libs: [apexcharts]
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: reports.html
+---
+
+<!-- Date Range Filter -->
+<div class="card mb-3">
+  <div class="card-body">
+    <div class="row align-items-end g-3">
+      <div class="col-auto"><label class="form-label">From</label><input type="date" class="form-control" value="2026-01-01"></div>
+      <div class="col-auto"><label class="form-label">To</label><input type="date" class="form-control" value="2026-03-14"></div>
+      <div class="col-auto"><button class="btn btn-primary">{% include "ui/icon.html" icon="filter" %} Apply Filter</button></div>
+      <div class="col-auto"><button class="btn btn-secondary">Reset</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row row-cards mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Total Revenue</div>
+          <span class="avatar avatar-sm bg-green-lt text-green">{% include "ui/icon.html" icon="currency-rupee" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;1,82,304</div>
+        <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}18% vs last period</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Total Expenses</div>
+          <span class="avatar avatar-sm bg-red-lt text-red">{% include "ui/icon.html" icon="receipt" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;88,500</div>
+        <div class="text-red d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}7% vs last period</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Net Profit</div>
+          <span class="avatar avatar-sm bg-primary-lt text-primary">{% include "ui/icon.html" icon="trending-up" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;93,804</div>
+        <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}51.5% margin</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Total Pigs Sold</div>
+          <span class="avatar avatar-sm bg-cyan-lt text-cyan">{% include "ui/icon.html" icon="pig" %}</span>
+        </div>
+        <div class="h1 mb-1">24</div>
+        <div class="text-muted">Avg weight: 100 Kg/pig</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="row row-cards mb-3">
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Monthly Pig Sales (Count)</h3></div>
+      <div class="card-body"><div id="report-sales-chart" style="min-height:250px"></div></div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Monthly Expenses (&#8377;)</h3></div>
+      <div class="card-body"><div id="report-expenses-chart" style="min-height:250px"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Pig Growth Chart -->
+<div class="card">
+  <div class="card-header"><h3 class="card-title">Pig Growth Trend (Avg. Weight per Month)</h3></div>
+  <div class="card-body"><div id="report-growth-chart" style="min-height:250px"></div></div>
+</div>
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var green = '#2fb344', orange = '#f76707', blue = '#066fd1';
+
+  new ApexCharts(document.getElementById('report-sales-chart'), {
+    chart: { type: 'bar', height: 250, toolbar: { show: false }, fontFamily: 'inherit' },
+    colors: [green],
+    plotOptions: { bar: { columnWidth: '55%', borderRadius: 4 } },
+    dataLabels: { enabled: false },
+    series: [{ name: 'Pigs Sold', data: [8,10,7,12,14,11,16,13,18,20,15,24] }],
+    xaxis: { categories: months, axisBorder: { show: false }, tooltip: { enabled: false } },
+    yaxis: { labels: { formatter: function(v){ return v+' pigs'; } } },
+    grid: { borderColor: 'var(--tblr-border-color)', strokeDashArray: 4, yaxis: { lines: { show: false } } },
+    tooltip: { theme: 'light' }
+  }).render();
+
+  new ApexCharts(document.getElementById('report-expenses-chart'), {
+    chart: { type: 'area', height: 250, toolbar: { show: false }, fontFamily: 'inherit' },
+    colors: [orange, green],
+    fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05, stops: [0,100] } },
+    stroke: { curve: 'smooth', width: 2 },
+    dataLabels: { enabled: false },
+    series: [
+      { name: 'Total Expenses', data: [55000,62000,58000,70000,68000,75000,65000,72000,80000,78200,71000,85000] },
+      { name: 'Feed Cost', data: [30000,36000,32000,42000,39000,45000,38000,43000,50000,46000,42000,52000] }
+    ],
+    xaxis: { categories: months, axisBorder: { show: false }, tooltip: { enabled: false } },
+    yaxis: { labels: { formatter: function(v){ return '&#8377;'+(v/1000).toFixed(0)+'k'; } } },
+    grid: { borderColor: 'var(--tblr-border-color)', strokeDashArray: 4, yaxis: { lines: { show: false } } },
+    legend: { position: 'top' },
+    tooltip: { theme: 'light', y: { formatter: function(v){ return '&#8377;'+v.toLocaleString('en-IN'); } } }
+  }).render();
+
+  new ApexCharts(document.getElementById('report-growth-chart'), {
+    chart: { type: 'line', height: 250, toolbar: { show: false }, fontFamily: 'inherit' },
+    colors: [blue, orange],
+    stroke: { curve: 'smooth', width: 3 },
+    dataLabels: { enabled: false },
+    series: [
+      { name: 'Growers (avg Kg)', data: [35,40,45,52,58,64,70,76,82,88,92,96] },
+      { name: 'Finishers (avg Kg)', data: [65,72,80,88,95,100,105,108,110,112,114,115] }
+    ],
+    xaxis: { categories: months, axisBorder: { show: false }, tooltip: { enabled: false } },
+    yaxis: { labels: { formatter: function(v){ return v+' Kg'; } } },
+    grid: { borderColor: 'var(--tblr-border-color)', strokeDashArray: 4, yaxis: { lines: { show: false } } },
+    legend: { position: 'top' },
+    tooltip: { theme: 'light', y: { formatter: function(v){ return v+' Kg'; } } }
+  }).render();
+});
+</script>
+{% endcapture_script %}

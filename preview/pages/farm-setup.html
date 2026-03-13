@@ -1,0 +1,202 @@
+---
+title: Farm Setup
+page-header: Farm Setup
+page-menu: farmsetup
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: farm-setup.html
+---
+
+<!-- Pens Section -->
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title">Pens Management</h3>
+    <div class="card-options">
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-pen">
+        {% include "ui/icon.html" icon="plus" %} Add Pen
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="pens-table">
+      <thead>
+        <tr><th>Pen Name</th><th>Capacity</th><th>Current Pigs</th><th>Occupancy</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr data-name="Pen A" data-capacity="30" data-current="22" data-status="Active" data-notes="">
+          <td><strong>Pen A</strong></td><td>30</td><td>22</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">73%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-primary" style="width:73%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-success text-success-fg">Active</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Pen A">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Pen B" data-capacity="25" data-current="18" data-status="Active" data-notes="">
+          <td><strong>Pen B</strong></td><td>25</td><td>18</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">72%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-primary" style="width:72%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-success text-success-fg">Active</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Pen B">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Pen C" data-capacity="20" data-current="15" data-status="Active" data-notes="">
+          <td><strong>Pen C</strong></td><td>20</td><td>15</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">75%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-warning" style="width:75%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-success text-success-fg">Active</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Pen C">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Pen D" data-capacity="15" data-current="8" data-status="Active" data-notes="">
+          <td><strong>Pen D</strong></td><td>15</td><td>8</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">53%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-primary" style="width:53%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-success text-success-fg">Active</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Pen D">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Pen E" data-capacity="30" data-current="0" data-status="Under Maintenance" data-notes="Roof repair in progress">
+          <td><strong>Pen E</strong></td><td>30</td><td>0</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">0%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-danger" style="width:0%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-warning text-warning-fg">Maintenance</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Pen E">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Isolation Pen" data-capacity="5" data-current="2" data-status="Active" data-notes="For sick or new animals">
+          <td><strong>Isolation Pen</strong></td><td>5</td><td>2</td>
+          <td>
+            <div class="d-flex align-items-center">
+              <div class="me-2">40%</div>
+              <div class="progress flex-fill" style="height:4px"><div class="progress-bar bg-primary" style="width:40%"></div></div>
+            </div>
+          </td>
+          <td><span class="badge bg-success text-success-fg">Active</span></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="Isolation Pen">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Feed Types Section -->
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">Feed Types</h3>
+    <div class="card-options">
+      <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-feedtype">
+        {% include "ui/icon.html" icon="plus" %} Add Feed Type
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="feedtype-table">
+      <thead>
+        <tr><th>Feed Type Name</th><th>Unit of Measure</th><th>Description</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr data-name="Starter" data-unit="Kg" data-desc="For piglets up to 25 Kg">
+          <td><strong>Starter</strong></td><td>Kg</td><td>For piglets up to 25 Kg</td>
+          <td><button class="btn btn-sm btn-outline-secondary ft-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger ft-delete" data-name="Starter">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Grower" data-unit="Kg" data-desc="For pigs 25–60 Kg">
+          <td><strong>Grower</strong></td><td>Kg</td><td>For pigs 25–60 Kg</td>
+          <td><button class="btn btn-sm btn-outline-secondary ft-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger ft-delete" data-name="Grower">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Finisher" data-unit="Kg" data-desc="For pigs 60–115 Kg ready for market">
+          <td><strong>Finisher</strong></td><td>Kg</td><td>For pigs 60–115 Kg ready for market</td>
+          <td><button class="btn btn-sm btn-outline-secondary ft-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger ft-delete" data-name="Finisher">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-name="Sow Feed" data-unit="Kg" data-desc="For breeding sows and pregnant gilts">
+          <td><strong>Sow Feed</strong></td><td>Kg</td><td>For breeding sows and pregnant gilts</td>
+          <td><button class="btn btn-sm btn-outline-secondary ft-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger ft-delete" data-name="Sow Feed">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% capture_modal %}
+<!-- ADD PEN MODAL -->
+<div class="modal modal-blur fade" id="modal-add-pen" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add New Pen</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label required">Pen Name</label><input type="text" class="form-control" placeholder="e.g. Pen F"></div>
+        <div class="mb-3"><label class="form-label required">Capacity (number of pigs)</label><input type="number" class="form-control" placeholder="0"></div>
+        <div class="mb-3"><label class="form-label">Status</label><select class="form-select"><option>Active</option><option>Under Maintenance</option><option>Inactive</option></select></div>
+        <div class="mb-3"><label class="form-label">Notes</label><textarea class="form-control" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save Pen</button></div>
+    </div>
+  </div>
+</div>
+<!-- EDIT PEN MODAL -->
+<div class="modal modal-blur fade" id="modal-edit-pen" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Edit Pen</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label required">Pen Name</label><input type="text" id="edit-pname" class="form-control"></div>
+        <div class="mb-3"><label class="form-label required">Capacity</label><input type="number" id="edit-pcap" class="form-control"></div>
+        <div class="mb-3"><label class="form-label">Status</label><select id="edit-pstatus" class="form-select"><option>Active</option><option>Under Maintenance</option><option>Inactive</option></select></div>
+        <div class="mb-3"><label class="form-label">Notes</label><textarea id="edit-pnotes" class="form-control" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Update Pen</button></div>
+    </div>
+  </div>
+</div>
+<!-- ADD FEED TYPE MODAL -->
+<div class="modal modal-blur fade" id="modal-add-feedtype" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add Feed Type</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label required">Feed Type Name</label><input type="text" class="form-control" placeholder="e.g. Boar Feed"></div>
+        <div class="mb-3"><label class="form-label required">Unit of Measure</label><select class="form-select"><option>Kg</option><option>Litre</option><option>Bag</option></select></div>
+        <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" rows="2"></textarea></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save Feed Type</button></div>
+    </div>
+  </div>
+</div>
+{% endcapture_modal %}
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll('#pens-table .btn-edit').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var r = this.closest('tr');
+      document.getElementById('edit-pname').value = r.dataset.name||'';
+      document.getElementById('edit-pcap').value = r.dataset.capacity||'';
+      document.getElementById('edit-pstatus').value = r.dataset.status||'';
+      document.getElementById('edit-pnotes').value = r.dataset.notes||'';
+      new bootstrap.Modal(document.getElementById('modal-edit-pen')).show();
+    });
+  });
+  document.querySelectorAll('.btn-delete, .ft-delete').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if(confirm('Delete "'+this.dataset.name+'"? This cannot be undone.')) this.closest('tr').remove();
+    });
+  });
+});
+</script>
+{% endcapture_script %}

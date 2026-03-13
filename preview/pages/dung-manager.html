@@ -1,0 +1,162 @@
+---
+title: Dung Manager
+page-header: Dung Overview
+page-menu: dung
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: dung-manager.html
+---
+
+<div class="card">
+  <div class="card-header">
+    <div class="row align-items-center w-100 g-2">
+      <div class="col">
+        <div class="input-group">
+          <span class="input-group-text">{% include "ui/icon.html" icon="search" %}</span>
+          <input type="text" id="dung-search" class="form-control" placeholder="Search...">
+        </div>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-add-dung">
+          Add New
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="dung-table">
+      <thead>
+        <tr>
+          <th>ID-Number</th>
+          <th>Label</th>
+          <th>Weight</th>
+          <th>MeasurementUnit</th>
+          <th>Storage Room</th>
+          <th>Note</th>
+          <th>Sold</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-label="Batch A" data-weight="150" data-unit="Kg" data-room="Shed 1" data-sold="No" data-date="2026-03-14" data-note="Morning collection">
+          <td><strong>DUNG-001</strong></td>
+          <td>Batch A</td>
+          <td>150</td>
+          <td>Kg</td>
+          <td>Shed 1</td>
+          <td>Morning collection</td>
+          <td><span class="badge bg-secondary text-secondary-fg">No</span></td>
+          <td>2026-03-14</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-label="Batch B" data-weight="2" data-unit="Tons" data-room="Main Storage" data-sold="Yes" data-date="2026-03-12" data-note="Sold to organic farm">
+          <td><strong>DUNG-002</strong></td>
+          <td>Batch B</td>
+          <td>2</td>
+          <td>Tons</td>
+          <td>Main Storage</td>
+          <td>Sold to organic farm</td>
+          <td><span class="badge bg-success text-success-fg">Yes</span></td>
+          <td>2026-03-12</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex align-items-center">
+    <p class="m-0 text-secondary">Showing <strong>1</strong> to <strong>2</strong> of <strong>2</strong> entries</p>
+  </div>
+</div>
+
+{% capture_modal %}
+<!-- ADD / EDIT DUNG MODAL -->
+<div class="modal modal-blur fade" id="modal-add-dung" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Dung</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="dung-id"> <!-- for edit mode -->
+        <div class="mb-3">
+          <label class="form-label">Label:</label>
+          <input type="text" class="form-control" id="dung-label">
+        </div>
+        <div class="mb-3">
+          <label class="form-label required">Weight:</label>
+          <input type="number" class="form-control" id="dung-weight">
+        </div>
+        <div class="mb-3">
+          <label class="form-label required">Measurement Unit:</label>
+          <select class="form-select" id="dung-unit">
+            <option value="">Select...</option>
+            <option>Kg</option>
+            <option>Tons</option>
+            <option>Lbs</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Storage Room:</label>
+          <input type="text" class="form-control" id="dung-room">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Sold:</label>
+          <select class="form-select" id="dung-sold">
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Note:</label>
+          <textarea class="form-control" rows="3" id="dung-note"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endcapture_modal %}
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById('dung-search').addEventListener('input', function() {
+    var s = this.value.toLowerCase();
+    document.querySelectorAll('#dung-table tbody tr').forEach(function(r) {
+      r.style.display = r.textContent.toLowerCase().includes(s) ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.btn-edit').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var r = this.closest('tr');
+      document.getElementById('dung-label').value = r.dataset.label||'';
+      document.getElementById('dung-weight').value = r.dataset.weight||'';
+      document.getElementById('dung-unit').value = r.dataset.unit||'';
+      document.getElementById('dung-room').value = r.dataset.room||'';
+      document.getElementById('dung-sold').value = r.dataset.sold||'No';
+      document.getElementById('dung-note').value = r.dataset.note||'';
+      new bootstrap.Modal(document.getElementById('modal-add-dung')).show();
+    });
+  });
+
+  document.querySelectorAll('.btn-delete').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if(confirm('Delete this record?')) this.closest('tr').remove();
+    });
+  });
+});
+</script>
+{% endcapture_script %}

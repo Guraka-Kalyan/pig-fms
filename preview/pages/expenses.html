@@ -1,0 +1,193 @@
+---
+title: Expenses
+page-header: Expenses
+page-menu: expenses
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: expenses.html
+---
+
+<div class="row row-cards mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Expenses (This Month)</div>
+          <span class="avatar avatar-sm bg-red-lt text-red">{% include "ui/icon.html" icon="receipt" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;78,200</div>
+        <div class="text-red d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}9% vs last month</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Feed Expenses</div>
+          <span class="avatar avatar-sm bg-yellow-lt text-yellow">{% include "ui/icon.html" icon="bowl" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;21,200</div>
+        <div class="text-muted">27% of total expenses</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Labor Cost</div>
+          <span class="avatar avatar-sm bg-orange-lt text-orange">{% include "ui/icon.html" icon="users" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;48,500</div>
+        <div class="text-muted">62% of total expenses</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="subheader flex-fill">Medicine & Equipment</div>
+          <span class="avatar avatar-sm bg-purple-lt text-purple">{% include "ui/icon.html" icon="pill" %}</span>
+        </div>
+        <div class="h1 mb-1">&#8377;8,500</div>
+        <div class="text-muted">11% of total expenses</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">Expense Records</h3>
+    <div class="card-options">
+      <select id="filter-cat" class="form-select form-select-sm me-2">
+        <option value="">All Categories</option>
+        <option>Feed</option><option>Medicine</option><option>Labor</option><option>Equipment</option><option>Other</option>
+      </select>
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-expense">
+        {% include "ui/icon.html" icon="plus" %} Add Expense
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="expenses-table">
+      <thead>
+        <tr><th>Date</th><th>Category</th><th>Description</th><th>Amount (&#8377;)</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr data-date="2026-03-13" data-cat="Feed" data-desc="Pig Starter 250 Kg" data-amount="7000" data-method="Cash" data-notes="">
+          <td>2026-03-13</td><td><span class="badge bg-green-lt text-green">Feed</span></td><td>Pig Starter 250 Kg</td><td><strong>&#8377;7,000</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-12" data-cat="Medicine" data-desc="Ivermectin + Albendazole" data-amount="2500" data-method="Cash" data-notes="">
+          <td>2026-03-12</td><td><span class="badge bg-red-lt text-red">Medicine</span></td><td>Ivermectin + Albendazole</td><td><strong>&#8377;2,500</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-10" data-cat="Labor" data-desc="Monthly wages - 3 staff" data-amount="45000" data-method="Bank Transfer" data-notes="">
+          <td>2026-03-10</td><td><span class="badge bg-blue-lt text-blue">Labor</span></td><td>Monthly wages - 3 staff</td><td><strong>&#8377;45,000</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-08" data-cat="Feed" data-desc="Grower Mash 400 Kg" data-amount="8800" data-method="Cash" data-notes="">
+          <td>2026-03-08</td><td><span class="badge bg-green-lt text-green">Feed</span></td><td>Grower Mash 400 Kg</td><td><strong>&#8377;8,800</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-07" data-cat="Equipment" data-desc="Water pump repair" data-amount="3200" data-method="Cash" data-notes="">
+          <td>2026-03-07</td><td><span class="badge bg-orange-lt text-orange">Equipment</span></td><td>Water pump repair</td><td><strong>&#8377;3,200</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-05" data-cat="Medicine" data-desc="FMD Vaccine dose" data-amount="1800" data-method="Cash" data-notes="">
+          <td>2026-03-05</td><td><span class="badge bg-red-lt text-red">Medicine</span></td><td>FMD Vaccine dose</td><td><strong>&#8377;1,800</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-03" data-cat="Feed" data-desc="Sow Feed 180 Kg" data-amount="5400" data-method="Cash" data-notes="">
+          <td>2026-03-03</td><td><span class="badge bg-green-lt text-green">Feed</span></td><td>Sow Feed 180 Kg</td><td><strong>&#8377;5,400</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-03-02" data-cat="Other" data-desc="Electricity bill" data-amount="4500" data-method="Online" data-notes="">
+          <td>2026-03-02</td><td><span class="badge bg-secondary-lt text-secondary">Other</span></td><td>Electricity bill</td><td><strong>&#8377;4,500</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-02-28" data-cat="Equipment" data-desc="New feeding troughs x2" data-amount="6800" data-method="Bank Transfer" data-notes="">
+          <td>2026-02-28</td><td><span class="badge bg-orange-lt text-orange">Equipment</span></td><td>New feeding troughs x2</td><td><strong>&#8377;6,800</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+        <tr data-date="2026-02-25" data-cat="Labor" data-desc="Veterinary fee - Dr. Sharma" data-amount="3500" data-method="Cash" data-notes="">
+          <td>2026-02-25</td><td><span class="badge bg-blue-lt text-blue">Labor</span></td><td>Veterinary fee - Dr. Sharma</td><td><strong>&#8377;3,500</strong></td>
+          <td><button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button><button class="btn btn-sm btn-outline-danger btn-delete" data-name="expense">{% include "ui/icon.html" icon="trash" %}</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% capture_modal %}
+<div class="modal modal-blur fade" id="modal-add-expense" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add Expense</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label required">Date</label><input type="date" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Category</label><select class="form-select"><option value="">Select</option><option>Feed</option><option>Medicine</option><option>Labor</option><option>Equipment</option><option>Other</option></select></div>
+          <div class="col-12 mb-3"><label class="form-label required">Description</label><input type="text" class="form-control" placeholder="What was the expense for?"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Amount (&#8377;)</label><input type="number" class="form-control" placeholder="0"></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Payment Method</label><select class="form-select"><option>Cash</option><option>Bank Transfer</option><option>Online</option><option>UPI</option></select></div>
+          <div class="col-12 mb-3"><label class="form-label">Notes</label><textarea class="form-control" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save Expense</button></div>
+    </div>
+  </div>
+</div>
+<div class="modal modal-blur fade" id="modal-edit-expense" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Edit Expense</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label required">Date</label><input type="date" id="edit-xdate" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Category</label><select id="edit-xcat" class="form-select"><option>Feed</option><option>Medicine</option><option>Labor</option><option>Equipment</option><option>Other</option></select></div>
+          <div class="col-12 mb-3"><label class="form-label required">Description</label><input type="text" id="edit-xdesc" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Amount (&#8377;)</label><input type="number" id="edit-xamount" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Payment Method</label><select id="edit-xmethod" class="form-select"><option>Cash</option><option>Bank Transfer</option><option>Online</option><option>UPI</option></select></div>
+          <div class="col-12 mb-3"><label class="form-label">Notes</label><textarea id="edit-xnotes" class="form-control" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Update Expense</button></div>
+    </div>
+  </div>
+</div>
+{% endcapture_modal %}
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById('filter-cat').addEventListener('change', function() {
+    var cat = this.value;
+    document.querySelectorAll('#expenses-table tbody tr').forEach(function(r) {
+      r.style.display = (cat===''||r.dataset.cat===cat) ? '' : 'none';
+    });
+  });
+  document.querySelectorAll('.btn-edit').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var r = this.closest('tr');
+      document.getElementById('edit-xdate').value = r.dataset.date||'';
+      document.getElementById('edit-xcat').value = r.dataset.cat||'';
+      document.getElementById('edit-xdesc').value = r.dataset.desc||'';
+      document.getElementById('edit-xamount').value = r.dataset.amount||'';
+      document.getElementById('edit-xmethod').value = r.dataset.method||'';
+      document.getElementById('edit-xnotes').value = r.dataset.notes||'';
+      new bootstrap.Modal(document.getElementById('modal-edit-expense')).show();
+    });
+  });
+  document.querySelectorAll('.btn-delete').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if(confirm('Delete this expense? This cannot be undone.')) this.closest('tr').remove();
+    });
+  });
+});
+</script>
+{% endcapture_script %}

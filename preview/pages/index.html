@@ -1,6 +1,260 @@
 ---
-page-menu: dashboards.default
-layout: homepage
+title: Dashboard
+page-header: Dashboard
+page-header-pretitle: Overview
+page-menu: pigfarm
+page-libs: [apexcharts]
+layout-sidebar: true
+layout-hide-topbar: true
+layout: default
 permalink: index.html
 ---
 
+<div class="row row-deck row-cards">
+
+  <!-- Row 1: Pig Counts -->
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Total Pigs</div>
+            <span class="avatar avatar-sm bg-primary-lt text-primary">{% include "ui/icon.html" icon="pig" %}</span>
+          </div>
+          <div class="h1 mb-1">248</div>
+          <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}12% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Piglets</div>
+            <span class="avatar avatar-sm bg-azure-lt text-azure">{% include "ui/icon.html" icon="flame" %}</span>
+          </div>
+          <div class="h1 mb-1">42</div>
+          <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}8% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Weaners</div>
+            <span class="avatar avatar-sm bg-teal-lt text-teal">{% include "ui/icon.html" icon="arrow-up-circle" %}</span>
+          </div>
+          <div class="h1 mb-1">35</div>
+          <div class="text-red d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-down" class="icon-sm me-1" %}3% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Growers</div>
+            <span class="avatar avatar-sm bg-cyan-lt text-cyan">{% include "ui/icon.html" icon="trending-up" %}</span>
+          </div>
+          <div class="h1 mb-1">58</div>
+          <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}5% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Row 2: More pig categories -->
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Finisher</div>
+            <span class="avatar avatar-sm bg-indigo-lt text-indigo">{% include "ui/icon.html" icon="star" %}</span>
+          </div>
+          <div class="h1 mb-1">47</div>
+          <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}17% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Gilts / Sows</div>
+            <span class="avatar avatar-sm bg-pink-lt text-pink">{% include "ui/icon.html" icon="gender-female" %}</span>
+          </div>
+          <div class="h1 mb-1">38</div>
+          <div class="text-muted">No change this month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Boar</div>
+            <span class="avatar avatar-sm bg-purple-lt text-purple">{% include "ui/icon.html" icon="gender-male" %}</span>
+          </div>
+          <div class="h1 mb-1">6</div>
+          <div class="text-muted">Breeding stock</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="pigs-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Pregnant</div>
+            <span class="avatar avatar-sm bg-red-lt text-red">{% include "ui/icon.html" icon="heart" %}</span>
+          </div>
+          <div class="h1 mb-1">14</div>
+          <div class="text-muted">Due this month: <strong>5</strong></div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Row 3: Financials + Pens -->
+  <div class="col-sm-6 col-lg-3">
+    <a href="income.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Sales (This Month)</div>
+            <span class="avatar avatar-sm bg-green-lt text-green">{% include "ui/icon.html" icon="currency-rupee" %}</span>
+          </div>
+          <div class="h1 mb-1">&#8377;4,82,000</div>
+          <div class="text-green d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}24% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="expenses.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Expenses (This Month)</div>
+            <span class="avatar avatar-sm bg-orange-lt text-orange">{% include "ui/icon.html" icon="receipt" %}</span>
+          </div>
+          <div class="h1 mb-1">&#8377;1,37,500</div>
+          <div class="text-red d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}9% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="feed-manager.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Feed Cost (This Month)</div>
+            <span class="avatar avatar-sm bg-yellow-lt text-yellow">{% include "ui/icon.html" icon="bowl" %}</span>
+          </div>
+          <div class="h1 mb-1">&#8377;89,000</div>
+          <div class="text-red d-inline-flex align-items-center lh-1">{% include "ui/icon.html" icon="trending-up" class="icon-sm me-1" %}4% vs last month</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-sm-6 col-lg-3">
+    <a href="farm-setup.html" class="text-decoration-none text-body">
+      <div class="card card-link card-link-pop">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <div class="subheader flex-fill">Total Pens</div>
+            <span class="avatar avatar-sm bg-blue-lt text-blue">{% include "ui/icon.html" icon="building-warehouse" %}</span>
+          </div>
+          <div class="h1 mb-1">12</div>
+          <div class="text-muted">Capacity: <strong>300 pigs</strong></div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Charts -->
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Monthly Pig Sales</h3>
+        <div class="card-options"><span class="badge bg-success-lt text-success">2026</span></div>
+      </div>
+      <div class="card-body">
+        <div id="chart-pig-sales" style="min-height:260px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Monthly Expenses (&#8377;)</h3>
+        <div class="card-options"><span class="badge bg-red-lt text-red">2026</span></div>
+      </div>
+      <div class="card-body">
+        <div id="chart-expenses" style="min-height:260px"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  new ApexCharts(document.getElementById('chart-pig-sales'), {
+    chart: { type: 'bar', height: 260, toolbar: { show: false }, fontFamily: 'inherit' },
+    colors: ['#2fb344'],
+    plotOptions: { bar: { columnWidth: '55%', borderRadius: 4 } },
+    dataLabels: { enabled: false },
+    series: [{ name: 'Pigs Sold', data: [18,22,15,28,32,27,35,29,38,42,31,44] }],
+    xaxis: { categories: months, axisBorder: { show: false }, tooltip: { enabled: false } },
+    yaxis: { labels: { formatter: function(v) { return v + ' pigs'; } } },
+    grid: { borderColor: 'var(--tblr-border-color)', strokeDashArray: 4, yaxis: { lines: { show: false } } },
+    tooltip: { theme: 'light', y: { formatter: function(v) { return v + ' pigs'; } } }
+  }).render();
+
+  new ApexCharts(document.getElementById('chart-expenses'), {
+    chart: { type: 'area', height: 260, toolbar: { show: false }, fontFamily: 'inherit' },
+    colors: ['#f76707','#2fb344'],
+    fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05, stops: [0,100] } },
+    stroke: { curve: 'smooth', width: 2 },
+    dataLabels: { enabled: false },
+    series: [
+      { name: 'Total Expenses', data: [98000,115000,102000,130000,125000,140000,118000,132000,145000,137500,128000,150000] },
+      { name: 'Feed Cost', data: [62000,74000,68000,85000,79000,90000,76000,84000,93000,89000,82000,96000] }
+    ],
+    xaxis: { categories: months, axisBorder: { show: false }, tooltip: { enabled: false } },
+    yaxis: { labels: { formatter: function(v) { return '&#8377;' + (v/1000).toFixed(0) + 'k'; } } },
+    grid: { borderColor: 'var(--tblr-border-color)', strokeDashArray: 4, yaxis: { lines: { show: false } } },
+    legend: { position: 'top' },
+    tooltip: { theme: 'light', y: { formatter: function(v) { return '&#8377;' + v.toLocaleString('en-IN'); } } }
+  }).render();
+});
+</script>
+{% endcapture_script %}

@@ -1,68 +1,156 @@
 ---
-layout: settings
+title: Settings
+page-header: Settings
+page-menu: settings
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
 permalink: settings.html
 ---
 
-<div class="card-body">
-	<h2 class="mb-4">My Account</h2>
+<div class="row row-cards">
+  <div class="col-12 col-lg-8">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Farm Settings</h3>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label required">Farm Name</label>
+            <input type="text" class="form-control" value="Green Valley Pig Farm">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label required">Owner Name</label>
+            <input type="text" class="form-control" value="Rajesh Kumar">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-control" value="+91 98765 43210">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" value="rajesh@greenvalleyfarm.in">
+          </div>
+          <div class="col-12 mb-3">
+            <label class="form-label">Farm Address</label>
+            <textarea class="form-control" rows="3">Village Govindpur, Near NH-44, Dist. Karimnagar, Telangana - 505001</textarea>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Currency</label>
+            <select class="form-select">
+              <option selected>&#8377; INR — Indian Rupee</option>
+              <option>$ USD — US Dollar</option>
+              <option>&#8364; EUR — Euro</option>
+              <option>&#8358; NGN — Nigerian Naira</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Timezone</label>
+            <select class="form-select">
+              <option selected>Asia/Kolkata (IST, UTC+5:30)</option>
+              <option>Asia/Dubai (GST, UTC+4)</option>
+              <option>Europe/London (GMT, UTC+0)</option>
+              <option>America/New_York (EST, UTC-5)</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date Format</label>
+            <select class="form-select">
+              <option selected>DD-MM-YYYY</option>
+              <option>MM/DD/YYYY</option>
+              <option>YYYY-MM-DD</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Weight Unit</label>
+            <select class="form-select">
+              <option selected>Kilograms (Kg)</option>
+              <option>Pounds (lbs)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer text-end">
+        <button type="button" class="btn btn-primary" id="btn-save-settings">
+          {% include "ui/icon.html" icon="device-floppy" %} Save Settings
+        </button>
+      </div>
+    </div>
+  </div>
 
-	<h3 class="card-title">Profile Details</h3>
+  <div class="col-12 col-lg-4">
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title">Notifications</h3></div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+            <span class="form-check-label">Pregnancy due alerts</span>
+          </label>
+        </div>
+        <div class="mb-3">
+          <label class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+            <span class="form-check-label">Low feed stock alerts</span>
+          </label>
+        </div>
+        <div class="mb-3">
+          <label class="form-check form-switch">
+            <input class="form-check-input" type="checkbox">
+            <span class="form-check-label">Monthly report summary</span>
+          </label>
+        </div>
+        <div class="mb-3">
+          <label class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+            <span class="form-check-label">Vaccination / event reminders</span>
+          </label>
+        </div>
+      </div>
+    </div>
 
-	<div class="row align-items-center">
-		<div class="col-auto">{% include "ui/avatar.html" size="xl" person-id="1" %}</div>
-		<div class="col-auto">{% include "ui/button.html" text="Change avatar" %}</div>
-		<div class="col-auto">{% include "ui/button.html" text="Delete avatar" color="danger" ghost=true %}</div>
-	</div>
-
-
-	<h3 class="card-title mt-4">Business Profile</h3>
-
-	<div class="row g-3">
-		<div class="col-md">
-			<label class="form-label" for="business-name">Business Name</label>
-			<input type="text" class="form-control" id="business-name" name="business-name" value="{{ people[0].company }}">
-		</div>
-		<div class="col-md">
-			<label class="form-label" for="business-id">Business ID</label>
-			<input type="text" class="form-control" id="business-id" name="business-id" value="560afc32">
-		</div>
-		<div class="col-md">
-			<label class="form-label" for="location">Location</label>
-			<input type="text" class="form-control" id="location" name="location"
-			       value="{{ people[0].city }}, {{ people[0].country }}">
-		</div>
-	</div>
-
-	<h3 class="card-title mt-4">Email</h3>
-	<p class="card-subtitle">This contact will be shown to others publicly, so choose it carefully.</p>
-
-	<div>
-		<div class="row g-2">
-			<div class="col-auto">
-				<label for="email" class="form-label visually-hidden">Email</label>
-				<input type="text" class="form-control w-auto" id="email" name="email" value="{{ people[0].email }}">
-			</div>
-			<div class="col-auto">{% include "ui/button.html" text="Change" %}</div>
-		</div>
-	</div>
-
-	<h3 class="card-title mt-4">Password</h3>
-	<p class="card-subtitle">You can set a permanent password if you don't want to use temporary login codes.</p>
-	<div>
-		{% include "ui/button.html" text="Set new password" %}
-	</div>
-
-	<h3 class="card-title mt-4">Public profile</h3>
-	<p class="card-subtitle">Making your profile public means that anyone on the Dashkit network will be able to find
-		you.</p>
-	<div>
-		{% include "ui/form/check.html" switch=true size="lg" title-on="You're currently visible" title-off="You're
-		currently invisible" %}
-	</div>
+    <div class="card border-danger">
+      <div class="card-header">
+        <h3 class="card-title text-danger">Danger Zone</h3>
+      </div>
+      <div class="card-body">
+        <p class="text-muted small">These actions are irreversible. Please proceed with caution.</p>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-danger" id="btn-clear-data">
+            {% include "ui/icon.html" icon="trash" %} Clear All Data
+          </button>
+          <button class="btn btn-outline-danger" id="btn-reset-farm">
+            {% include "ui/icon.html" icon="refresh" %} Reset Farm
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="card-footer bg-transparent mt-auto">
-	<div class="btn-list justify-content-end">
-		{% include "ui/button.html" text="Cancel" %}
-		{% include "ui/button.html" text="Submit" color="primary" %}
-	</div>
-</div>
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById('btn-save-settings').addEventListener('click', function() {
+    var btn = this;
+    btn.textContent = 'Saved!';
+    btn.classList.replace('btn-primary','btn-success');
+    setTimeout(function() {
+      btn.innerHTML = 'Save Settings';
+      btn.classList.replace('btn-success','btn-primary');
+    }, 2500);
+  });
+  document.getElementById('btn-clear-data').addEventListener('click', function() {
+    if(confirm('Clear ALL farm data? This cannot be undone.')) {
+      alert('Data cleared. (Demo only)');
+    }
+  });
+  document.getElementById('btn-reset-farm').addEventListener('click', function() {
+    if(confirm('Reset farm to defaults? This cannot be undone.')) {
+      alert('Farm reset. (Demo only)');
+    }
+  });
+});
+</script>
+{% endcapture_script %}

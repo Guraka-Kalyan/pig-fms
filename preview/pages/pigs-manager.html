@@ -1,0 +1,290 @@
+---
+title: Pigs Manager
+page-header: Pig Overview
+page-menu: pigs
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: pigs-manager.html
+---
+
+<div class="card">
+  <div class="card-header">
+    <div class="row align-items-center w-100 g-2">
+      <div class="col">
+        <div class="input-group">
+          <span class="input-group-text">{% include "ui/icon.html" icon="search" %}</span>
+          <input type="text" id="search-input" class="form-control" placeholder="Search pigs...">
+        </div>
+      </div>
+      <div class="col-auto">
+        <select id="filter-pen" class="form-select">
+          <option value="">All Pens</option>
+          <option>Pen A</option>
+          <option>Pen B</option>
+          <option>Pen C</option>
+          <option>Pen D</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <select id="filter-group" class="form-select">
+          <option value="">All Groups</option>
+          <option>Default</option>
+          <option>Pregnant</option>
+          <option>Boar</option>
+          <option>Piglet</option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-add-pig">
+          {% include "ui/icon.html" icon="plus" %} Add New
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="pigs-table">
+      <thead>
+        <tr>
+          <th>Tag Number</th>
+          <th>Pig Group</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>PigPen</th>
+          <th>Total Feed Cost</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-tag="PIG-001" data-group="Default" data-dob="2024-03-15" data-gender="Male" data-pen="Pen A" data-feedcost="2450" data-date="2026-03-13" data-weight="82" data-notes="">
+          <td><strong>PIG-001</strong></td>
+          <td><span class="badge bg-secondary-lt text-secondary">Default</span></td>
+          <td>11 Months</td>
+          <td>Male</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen A</span></td>
+          <td>&#8377;2,450</td>
+          <td>2026-03-13</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-001">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-002" data-group="Default" data-dob="2024-04-02" data-gender="Female" data-pen="Pen B" data-feedcost="1980" data-date="2026-03-13" data-weight="76" data-notes="">
+          <td><strong>PIG-002</strong></td>
+          <td><span class="badge bg-secondary-lt text-secondary">Default</span></td>
+          <td>11 Months</td>
+          <td>Female</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen B</span></td>
+          <td>&#8377;1,980</td>
+          <td>2026-03-13</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-002">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-003" data-group="Pregnant" data-dob="2023-11-20" data-gender="Female" data-pen="Pen A" data-feedcost="3200" data-date="2026-03-13" data-weight="95" data-notes="3rd pregnancy">
+          <td><strong>PIG-003</strong></td>
+          <td><span class="badge bg-pink-lt text-pink">Pregnant</span></td>
+          <td>1 Year 3 Months</td>
+          <td>Female</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen A</span></td>
+          <td>&#8377;3,200</td>
+          <td>2026-03-13</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-003">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-004" data-group="Default" data-dob="2024-01-10" data-gender="Male" data-pen="Pen C" data-feedcost="2600" data-date="2026-03-12" data-weight="88" data-notes="">
+          <td><strong>PIG-004</strong></td>
+          <td><span class="badge bg-secondary-lt text-secondary">Default</span></td>
+          <td>1 Year 2 Months</td>
+          <td>Male</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen C</span></td>
+          <td>&#8377;2,600</td>
+          <td>2026-03-12</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-004">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-005" data-group="Pregnant" data-dob="2023-09-05" data-gender="Female" data-pen="Pen B" data-feedcost="3850" data-date="2026-03-12" data-weight="102" data-notes="Due in 3 weeks">
+          <td><strong>PIG-005</strong></td>
+          <td><span class="badge bg-pink-lt text-pink">Pregnant</span></td>
+          <td>1 Year 6 Months</td>
+          <td>Female</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen B</span></td>
+          <td>&#8377;3,850</td>
+          <td>2026-03-12</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-005">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-006" data-group="Default" data-dob="2024-05-18" data-gender="Male" data-pen="Pen D" data-feedcost="1720" data-date="2026-03-11" data-weight="72" data-notes="">
+          <td><strong>PIG-006</strong></td>
+          <td><span class="badge bg-secondary-lt text-secondary">Default</span></td>
+          <td>9 Months</td>
+          <td>Male</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen D</span></td>
+          <td>&#8377;1,720</td>
+          <td>2026-03-11</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-006">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-007" data-group="Default" data-dob="2024-02-22" data-gender="Female" data-pen="Pen A" data-feedcost="2110" data-date="2026-03-11" data-weight="79" data-notes="">
+          <td><strong>PIG-007</strong></td>
+          <td><span class="badge bg-secondary-lt text-secondary">Default</span></td>
+          <td>1 Year</td>
+          <td>Female</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen A</span></td>
+          <td>&#8377;2,110</td>
+          <td>2026-03-11</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-007">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-008" data-group="Boar" data-dob="2023-12-30" data-gender="Male" data-pen="Pen C" data-feedcost="3100" data-date="2026-03-10" data-weight="91" data-notes="Breeding boar">
+          <td><strong>PIG-008</strong></td>
+          <td><span class="badge bg-purple-lt text-purple">Boar</span></td>
+          <td>1 Year 2 Months</td>
+          <td>Male</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen C</span></td>
+          <td>&#8377;3,100</td>
+          <td>2026-03-10</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-008">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-009" data-group="Piglet" data-dob="2026-02-20" data-gender="Female" data-pen="Pen B" data-feedcost="320" data-date="2026-02-20" data-weight="8" data-notes="Newborn">
+          <td><strong>PIG-009</strong></td>
+          <td><span class="badge bg-teal-lt text-teal">Piglet</span></td>
+          <td>3 Weeks</td>
+          <td>Female</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen B</span></td>
+          <td>&#8377;320</td>
+          <td>2026-02-20</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-009">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-tag="PIG-010" data-group="Piglet" data-dob="2026-03-06" data-gender="Male" data-pen="Pen A" data-feedcost="150" data-date="2026-03-06" data-weight="5" data-notes="">
+          <td><strong>PIG-010</strong></td>
+          <td><span class="badge bg-teal-lt text-teal">Piglet</span></td>
+          <td>8 Days</td>
+          <td>Male</td>
+          <td><span class="badge bg-blue-lt text-blue">Pen A</span></td>
+          <td>&#8377;150</td>
+          <td>2026-03-06</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete" data-name="PIG-010">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex align-items-center">
+    <p class="m-0 text-secondary">Showing <strong>1</strong> to <strong>10</strong> of <strong>10</strong> entries</p>
+  </div>
+</div>
+
+{% capture_modal %}
+<!-- ADD PIG MODAL -->
+<div class="modal modal-blur fade" id="modal-add-pig" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add New Pig</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label required">Tag Number</label><input type="text" class="form-control" placeholder="e.g. PIG-011"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Pig Group</label><select class="form-select"><option value="">Select group</option><option>Default</option><option>Pregnant</option><option>Boar</option><option>Piglet</option></select></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Gender</label><select class="form-select"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Date of Birth</label><input type="date" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Weight (Kg)</label><input type="number" class="form-control" placeholder="0"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">PigPen</label><select class="form-select"><option value="">Select pen</option><option>Pen A</option><option>Pen B</option><option>Pen C</option><option>Pen D</option></select></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Is Breeding Stock?</label><label class="form-check form-switch mt-1"><input class="form-check-input" type="checkbox"><span class="form-check-label">Yes</span></label></div>
+          <div class="col-12 mb-3"><label class="form-label">Notes</label><textarea class="form-control" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save Pig</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- EDIT PIG MODAL -->
+<div class="modal modal-blur fade" id="modal-edit-pig" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Pig</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 mb-3"><label class="form-label required">Tag Number</label><input type="text" id="edit-tag" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Pig Group</label><select id="edit-group" class="form-select"><option>Default</option><option>Pregnant</option><option>Boar</option><option>Piglet</option></select></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Gender</label><select id="edit-gender" class="form-select"><option>Male</option><option>Female</option></select></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">Date of Birth</label><input type="date" id="edit-dob" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label">Weight (Kg)</label><input type="number" id="edit-weight" class="form-control"></div>
+          <div class="col-md-6 mb-3"><label class="form-label required">PigPen</label><select id="edit-pen" class="form-select"><option>Pen A</option><option>Pen B</option><option>Pen C</option><option>Pen D</option></select></div>
+          <div class="col-12 mb-3"><label class="form-label">Notes</label><textarea id="edit-notes" class="form-control" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Update Pig</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endcapture_modal %}
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  function filterTable() {
+    var s = document.getElementById('search-input').value.toLowerCase();
+    var pen = document.getElementById('filter-pen').value;
+    var grp = document.getElementById('filter-group').value;
+    document.querySelectorAll('#pigs-table tbody tr').forEach(function(r) {
+      var show = r.textContent.toLowerCase().includes(s) && (pen===''||r.dataset.pen===pen) && (grp===''||r.dataset.group===grp);
+      r.style.display = show ? '' : 'none';
+    });
+  }
+  document.getElementById('search-input').addEventListener('input', filterTable);
+  document.getElementById('filter-pen').addEventListener('change', filterTable);
+  document.getElementById('filter-group').addEventListener('change', filterTable);
+
+  document.querySelectorAll('.btn-edit').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var r = this.closest('tr');
+      document.getElementById('edit-tag').value = r.dataset.tag||'';
+      document.getElementById('edit-group').value = r.dataset.group||'';
+      document.getElementById('edit-gender').value = r.dataset.gender||'';
+      document.getElementById('edit-dob').value = r.dataset.dob||'';
+      document.getElementById('edit-weight').value = r.dataset.weight||'';
+      document.getElementById('edit-pen').value = r.dataset.pen||'';
+      document.getElementById('edit-notes').value = r.dataset.notes||'';
+      new bootstrap.Modal(document.getElementById('modal-edit-pig')).show();
+    });
+  });
+  document.querySelectorAll('.btn-delete').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if(confirm('Delete '+this.dataset.name+'? This cannot be undone.')) this.closest('tr').remove();
+    });
+  });
+});
+</script>
+{% endcapture_script %}

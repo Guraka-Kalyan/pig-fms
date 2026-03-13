@@ -1,0 +1,156 @@
+---
+title: Events
+page-header: Events Overview
+page-menu: events
+layout: default
+layout-sidebar: true
+layout-hide-topbar: true
+permalink: events.html
+---
+
+<!-- Pregnancy Monitor Overview -->
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title">Pregnancy Monitor Overview</h3>
+    <div class="card-actions">
+      <button class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#modal-add-pregnancy">Add New</button>
+      <button class="btn btn-info btn-sm">New! Gestation Schedule Calculator</button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="pregnancy-table">
+      <thead>
+        <tr>
+          <th>Identification Number</th>
+          <th>Name</th>
+          <th>Mating Date</th>
+          <th>Farrow Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-id="PIG-003" data-name="Sow 1" data-mating="2025-11-20" data-farrow="2026-03-14" data-status="Farrowed">
+          <td><strong>PIG-003</strong></td>
+          <td>Sow 1</td>
+          <td>2025-11-20</td>
+          <td>2026-03-14</td>
+          <td><span class="badge bg-success text-success-fg">Farrowed</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-id="PIG-005" data-name="Sow 2" data-mating="2025-12-05" data-farrow="2026-03-29" data-status="Pregnant">
+          <td><strong>PIG-005</strong></td>
+          <td>Sow 2</td>
+          <td>2025-12-05</td>
+          <td>2026-03-29</td>
+          <td><span class="badge bg-pink text-pink-fg">Pregnant</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex align-items-center">
+    <p class="m-0 text-secondary">Showing <strong>1</strong> to <strong>2</strong> of <strong>2</strong> entries</p>
+  </div>
+</div>
+
+<!-- Medication Monitor Overview -->
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">Medication Monitor Overview</h3>
+    <div class="card-actions">
+      <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-add-meds">Add New</button>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" id="medication-table">
+      <thead>
+        <tr>
+          <th>Medication</th>
+          <th>Pig</th>
+          <th>Note</th>
+          <th>Medication date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-med="Ivermectin" data-pig="PIG-001" data-note="Routine deworming" data-date="2026-03-10">
+          <td><strong>Ivermectin</strong></td>
+          <td>PIG-001</td>
+          <td>Routine deworming</td>
+          <td>March 10th 2026</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit-med me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete-med">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+        <tr data-med="Amoxicillin" data-pig="PIG-006" data-note="Respiratory infection treatment" data-date="2026-03-09">
+          <td><strong>Amoxicillin</strong></td>
+          <td>PIG-006</td>
+          <td>Respiratory infection treatment</td>
+          <td>March 9th 2026</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary btn-edit-med me-1">{% include "ui/icon.html" icon="pencil" %} Edit</button>
+            <button class="btn btn-sm btn-outline-danger btn-delete-med">{% include "ui/icon.html" icon="trash" %}</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex align-items-center">
+    <p class="m-0 text-secondary">Showing <strong>1</strong> to <strong>2</strong> of <strong>2</strong> entries</p>
+  </div>
+</div>
+
+{% capture_modal %}
+<!-- ADD PREGNANCY MODAL -->
+<div class="modal modal-blur fade" id="modal-add-pregnancy" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add Pregnancy Record</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label required">Identification Number</label><input type="text" class="form-control" placeholder="e.g. PIG-003"></div>
+        <div class="mb-3"><label class="form-label required">Name</label><input type="text" class="form-control" placeholder="e.g. Sow 1"></div>
+        <div class="mb-3"><label class="form-label required">Mating Date</label><input type="date" class="form-control"></div>
+        <div class="mb-3"><label class="form-label required">Farrow Date</label><input type="date" class="form-control"></div>
+        <div class="mb-3"><label class="form-label">Status</label><select class="form-select"><option>Pregnant</option><option>Farrowed</option><option>Aborted</option></select></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEDICATION MODAL -->
+<div class="modal modal-blur fade" id="modal-add-meds" tabindex="-1" style="display:none" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add Medication Record</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label required">Medication</label><input type="text" class="form-control" placeholder="e.g. Ivermectin"></div>
+        <div class="mb-3"><label class="form-label required">Pig</label><input type="text" class="form-control" placeholder="e.g. PIG-001"></div>
+        <div class="mb-3"><label class="form-label required">Note</label><input type="text" class="form-control" placeholder="Reason for medication"></div>
+        <div class="mb-3"><label class="form-label required">Medication date</label><input type="date" class="form-control"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary me-auto" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Save</button></div>
+    </div>
+  </div>
+</div>
+{% endcapture_modal %}
+
+{% capture_script %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll('.btn-delete, .btn-delete-med').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if(confirm('Delete this record?')) this.closest('tr').remove();
+    });
+  });
+});
+</script>
+{% endcapture_script %}
